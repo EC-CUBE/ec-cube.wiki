@@ -456,30 +456,30 @@ $app->extend('eccube.purchase.types', function ($types) use ($app) {
 
 ## こんなん？
 * Request
-	```
+	```php
 		https://example.com/customer/edit/13/
 	```
 
 * Router
-	1. 
-	```
+	+
+	```php
 		$app->get('/customer/edit/{customer_id}/', 'Eccube\\Controller\Customer::edit');
 	```
-	2. 
-	```
+	+ 
+	```php
 		$app->get('/customer/edit/{customerId}/', function($customerId) use ($app) {
 			$app['eccube.controller.customer']->edit($customerId);
 		});
 	```
 
 * PluginList
-	```
+	```php
 		$app['eccube.controller.customer']
 			->extend('addEx', 'Plugin\Vendor\Func'));
 	```
 
 * Controller
-	```
+	```php
 		class Customer
 		{
 			public function edit($customer_id)
@@ -497,7 +497,7 @@ $app->extend('eccube.purchase.types', function ($types) use ($app) {
 	```
 
 * Service
-	```
+	```php
 		class CustomerService
 		{
 			public function edit($customerId)
@@ -518,7 +518,7 @@ $app->extend('eccube.purchase.types', function ($types) use ($app) {
 	```
 
 * Repository
-	```
+	```php
 		class CustomerRepository
 		{
 			public function find($customerId)
@@ -548,6 +548,6 @@ $app->extend('eccube.purchase.types', function ($types) use ($app) {
 	```
 
 * View
-	```
+	```php
 		変わらず
 	```
