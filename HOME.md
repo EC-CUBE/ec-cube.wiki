@@ -2,8 +2,36 @@
 
 本体の開発に関する内容をWikiにまとめていく
 
-## リポジトリレイアウト（検討中）
+## 開発ロードマップ
+1. 乗せ換えフェーズ
+2. リファクタフェーズ
+3. EC-CUBE3機能開発フェーズ
 
+### 乗せ換えフェーズ
+以下の要件で、2.13系の単純な乗せ換えを行う  
+* 基本的なことは[Silexの作法](http://silex-users-jp.phper.jp/)、[Symfony2の作法](http://docs.symfony.gr.jp/symfony2/)に従う
+* ただし、以下に記載するものはEC-CUBE独自の規約とする(随時更新：乗せ換えガイドラインページを準備予定)
+  + FormValidationを作成する際は、EntityではなくForm\Typeに書くこと
+* Silex × Doctrineの作法は、`src\Eccube\Controller\`や`src\Eccube\View\`にある会員登録or問い合わせのソースを参考にする
+* Formの装飾(ボタン以外)は、しなくてよい
+
+### リファクタフェーズ
+以下の、アプリケーションに多大な影響を及ぼすものに対し、見直し・実装を行う  
+* スキーマ
+* SESSION
+* COOKIE
+* 既存機能のプラグイン化
+* UIの変更
+* フォーム項目
+  + 必須項目であるべきか、そもそも必要か、などをIssueで議論を経た上で実装する
+
+### EC-CUBE3機能開発フェーズ
+以下のEC-CUBE3にて導入・強化される機能の開発を行う  
+* 自動アップデート機能
+* プラグイン通信インストール機能
+* WebAPI
+
+## リポジトリレイアウト（検討中）
 
 Vagrantは含めない環境面は人によって好みが分かれるところなので・・・  
 便利ではあるが、Vagrantは別管理。欲しい人は [nanasess さんが作ってくれているもの](https://github.com/nanasess/ec-cube/tree/relate-vagrant)を参考に。 
