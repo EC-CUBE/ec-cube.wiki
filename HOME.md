@@ -1,45 +1,38 @@
-# EC-CUBE開発Wiki  
+## EC-CUBE開発基本ルール  
+* 基本的に動作を永続できる状態のもの以外は Merge されない
+* テストに失敗する場合はMergeされない 
+* 作業途中（WIP)であること明記すれば、Pull requestを送る事は認められる。
 
-本体の開発に関する内容をWikiにまとめていく
+## 機能改善・開発提案はIssueにて行う
+* Issueにて提起し、場合によってはコードをWIPとして付属させる。
+* 機能は検討後、取り込みを行う。
 
-## 開発ロードマップ
+## EC-CUBE3開発ロードマップ
 
-1. 乗せ換えフェーズ
-2. リファクタフェーズ
-3. EC-CUBE3機能開発フェーズ
+### 1. Silexへの乗せ換えフェーズ / リファクタリング
 
-### 乗せ換えフェーズ
-以下の要件で、2.13系の単純な乗せ換えを行う  
-* 基本的なことは[Silexの作法](http://silex-users-jp.phper.jp/)、[Symfony2の作法](http://docs.symfony.gr.jp/symfony2/)に従う
-* ただし、以下に記載するものはEC-CUBE独自の規約とする(随時更新：乗せ換えガイドラインページを準備予定)
-  + FormValidationを作成する際は、EntityではなくForm\Typeに書くこと
-* Silex × Doctrineの作法は、`src\Eccube\Controller\`や`src\Eccube\View\`にある会員登録or問い合わせのソースを参考にする
-* Formの装飾(ボタン以外)は、しなくてよい
-* スキーマ変更は、基本的に乗せ換えフェーズでは行わず、リファクタフェーズで行う
+* [リファクタリングガイドライン](https://github.com/EC-CUBE/ec-cube/wiki/%E3%83%AA%E3%83%95%E3%82%A1%E3%82%AF%E3%82%BF%E3%82%AC%E3%82%A4%E3%83%89%E3%83%A9%E3%82%A4%E3%83%B3) にそってコーディングを行う
 
-### リファクタフェーズ
-以下の、アプリケーションに多大な影響を及ぼすものに対し、見直し・実装を行う  
-* スキーマ
-* SESSION
-* COOKIE
-* 既存機能のプラグイン化
+* 2.13系のソースをsilexベースのソースの置き換え
+    * [Issue#78](https://github.com/EC-CUBE/ec-cube/issues/78) から[リファクタリング対象一覧](https://docs.google.com/spreadsheets/d/1df5Sc4eoEQv4ZVm6_q8-QE0-PduS2gnAtNXVQco0x-8/edit?usp=sharing)を確認しリファクタリングに参加する
+
+* 以下の場合は[Issue#78](https://github.com/EC-CUBE/ec-cube/issues/78) とは別にIssueを起こす
+    * アプリケーションに多大な影響を及ぼすものに対し、見直し・実装を行う場合
+    * スキーマ変更
+    * SESSION変更
+    * COOKIE変更
+    * 既存機能のプラグイン化
+    * UIの変更
+    * フォーム項目
+      + 必須項目であるべきか、そもそも必要か、などをIssueで議論を経た上で実装する
+
+### 2. EC-CUBE3機能開発フェーズ
+主に、以下のEC-CUBE3にて導入・強化される機能の開発を行う  
+* プラグイン機能の改善、モジュールとの統一
 * UIの変更
-* フォーム項目
-  + 必須項目であるべきか、そもそも必要か、などをIssueで議論を経た上で実装する
-
-### EC-CUBE3機能開発フェーズ
-以下のEC-CUBE3にて導入・強化される機能の開発を行う  
-* 自動アップデート機能
-* プラグイン通信インストール機能
 * WebAPI
+* 自動アップデート機能の実装
 
-## リポジトリレイアウト（検討中）
+詳細は[EC-CUBE3.0.0の要件](https://github.com/EC-CUBE/ec-cube/wiki/EC-CUBE3.0.0%E3%81%AE%E8%A6%81%E4%BB%B6)を参照
 
-Vagrantは含めない環境面は人によって好みが分かれるところなので・・・  
-便利ではあるが、Vagrantは別管理。欲しい人は [nanasess さんが作ってくれているもの](https://github.com/nanasess/ec-cube/tree/relate-vagrant)を参考に。 
-
-テストコードは、ソースとがっつり紐づくものなので、サブモジュールにわける必要のではなく、本リポジトリに含めておく。testとtestsが混在しているので、testsに寄せる。   
-CI用の設定ファイルは、バッジもあるので、当面は上置いておく。  
-
-ER図等、開発の参考にあるドキュメントは、docsとする。  
-今後、サブモジュールに分ける可能性有り。  
+ 
