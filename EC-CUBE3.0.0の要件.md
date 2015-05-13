@@ -16,18 +16,28 @@
 * 拡張性をあげる
 * パフォーマンスを損なわない
 
-## システム要件
+## システム要件（予定）
 
-* OS
-  + Linux
-  + Windows
-* WebServer
-  + Apache 2.2.x 2.4.x
-  + IIS8.0
-* PHP >= 5.3.9 (5.4.x以上を推奨）  
-  + Silexに依存。
-* MySQL  
-* PostgreSQL  
+| 分類 | ソフトウェア|Version|動作確認済み|
+|---|-------|---|-------|
+|WebServer|IS(windows系OS )| 8.0 以上| 未定|
+|WebServer|Apache |2.2.x, 2.4.x| 2.2.15 |
+|PHP | PHP >= 5.3.9  | 5.4.x以降 |5.4.39|
+|Database|PostgreSQL| 8.4.x以降  9.x以降|8.4.20|
+|Database|MySQL|5.1.x以上、5.5.x 以降|5.1.73|
+
+## 対応ブラウザー（予定）
+
+管理画面と標準のフロントテンプレート
+
+| OS | ブラウザ|
+|---|-------|
+|Windows(Windows7以降) | Internet Explorer10以降|
+||FireFox 最新 |
+|| Google Chrome 最新 |
+|Mac(OS X以降)|Safari 最新|
+|iOS (7以降)|Safari 最新|
+|Android (4.1以降)| 標準ブラウザ 最新　（Chromeも検討）|
 
 ## 機能要件詳細  
 ### プラグイン / カスタマイズ 
@@ -43,7 +53,7 @@
     例：注文完了→メール送信
 
 
-* 2.13までの標準機能の一部をプラグインに分離予定
+* 2.13までの標準機能の一部をプラグインに分離
   + メーカー管理
   + レビュー  
   + 定休日設定  
