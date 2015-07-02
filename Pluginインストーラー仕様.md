@@ -37,8 +37,10 @@
  - orm.path:string[]
  - form:string[]
  - migration.path:string[]
- - code string (必須)
+ - code:string (必須)
  - version:string (必須)
+
+code,eventは英数_ のみ
 
 (プラグイン毎の)event.yml
 
@@ -52,7 +54,7 @@
 ※イベント名のキーに対応するvalueとして、handlerとtypeの二要素からなるハッシュ(ハンドラ定義)の配列が定義される。イベントとハンドラ定義は複数定義できる
 ※Typeは優先度定義(NORMAL FIRST LASTのいずれかの文字列を設定する)
 ※内容はgetSubscribedEvents()と同じですがオーナーズストア等でも使えるようymlへ移動
-
+※handlerは英数_のみ許可
 ----------
 
 
@@ -100,10 +102,13 @@
 **プラグイン固有設定画面**
 
 プラグイン一覧画面からプラグイン固有の設定画面を開きたい場合、以下の名前で定義すること
-ルーティング名：
-/admin/plugin/$PLUGIN_CODE/config
+
+PATH：
+/($app['config']['admin_route'])/plugin/$PLUGIN_CODE/config
 コントローラ名：
 Plugin\$PLUGIN_CODE\Controller\ConfigController
+BIND：
+plugin_$PLUGIN_CODE_config
 
 ここでは名前だけを定義
 （ルートの定義は各プラグインのServiceにて行う必要がある）
