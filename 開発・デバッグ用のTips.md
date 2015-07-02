@@ -27,3 +27,21 @@ delivery_addressにメールアドレスが設定されていればそのアド�
 但し、この機能はデバッグ環境(index_dev.phpからのみ)でしか有効になりませんのでご注意ください。
 
 https://github.com/EC-CUBE/ec-cube/issues/195
+
+
+## コンソールコマンドについて
+
+ver3.0.0には含まれていませんが、GitHubから最新版を取得するとコンソールコマンドとして、  
+```
+php app/console router:debug
+php app/console cache:clear
+```
+が用意されています。
+
+```router:debug``` の方は現在登録されているrouting情報が一覧表示されます。  
+```cache:clear``` はapp/cache配下のキャッシュがsession情報を除いて削除され、  
+```cache:clear --all``` と ```--all``` を指定するとsessionのキャッシュも含めて全て削除されます。
+
+
+
+
