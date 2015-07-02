@@ -105,8 +105,10 @@ code,eventは英数_ のみ
 
 PATH：
 /($app['config']['admin_route'])/plugin/$PLUGIN_CODE/config
+
 コントローラ名：
 Plugin\$PLUGIN_CODE\Controller\ConfigController
+
 BIND：
 plugin_$PLUGIN_CODE_config
 
