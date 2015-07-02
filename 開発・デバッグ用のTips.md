@@ -15,7 +15,8 @@ $allow = array(
 ```
 
 ## 開発と本番でconfig.ymlを使い分ける
-app/config/eccube 直下に config_dev.yml を用意することで開発環境だけの値を利用することができるます。 
+app/config/eccube 直下に config_dev.yml を用意することで開発環境だけの値を利用することができます。 
+
 https://github.com/EC-CUBE/ec-cube/issues/207
 
 ## メールの誤送信防止機能
