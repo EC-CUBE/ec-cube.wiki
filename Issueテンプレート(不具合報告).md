@@ -12,10 +12,10 @@
 ### 実際の書き方例）
 
 ```
-[OS]    FreeBSD 5.4-RELEASE
+[OS]    CentOS7
 [PHP]   PHP 5.4.4
 [データベース]    MySQL 5.1.21
 [WEBサーバ]  apache2.0.59
-[ブラウザ]  Firefox2.0.0.5
+[ブラウザ]  Windows10 Chrome
 [現象]    受注編集ページで「編集する」ボタンを押すと真っ白な画面になります。
 ```
