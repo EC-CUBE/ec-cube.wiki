@@ -32,7 +32,7 @@ IssueやPullRequestの内容に応じてLabelを付与しています。
 + マージ可能な`PullRequest`に付与されます。
 + ラベル付与後、数日たっても異論がなければマージされます。
 
-# needs review
+## needs review
 + 取り込みまでにレビューが必要な`PullRequest`に付与されます。
 
 ## template
