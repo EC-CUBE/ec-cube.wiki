@@ -48,5 +48,5 @@ IssueやPullRequestの内容に応じてLabelを付与しています。
 ## worksforme
 + 報告いただいた不具合などが再現しなかった`Issue`に付与しIssueはクローズされます。
 
-## affected:xxx
+## affected: xxx
 + プラグイン・テンプレートなどに影響する`PullRequest`に付与されます。
