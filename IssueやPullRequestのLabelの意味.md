@@ -32,6 +32,9 @@ IssueやPullRequestの内容に応じてLabelを付与しています。
 + マージ可能な`PullRequest`に付与されます。
 + ラベル付与後、数日たっても異論がなければマージされます。
 
+# needs review
++ 取り込みまでにレビューが必要な`PullRequest`に付与されます。
+
 ## template
 + フロントのデザインテンプレートのTwigやJS、CSSに変更のある`PullRequest`に付与されます。
 
@@ -40,3 +43,6 @@ IssueやPullRequestの内容に応じてLabelを付与しています。
 
 ## worksforme
 + 報告いただいた不具合などが再現しなかった`Issue`に付与しIssueはクローズされます。
+
+## affected:xxx
+プラグイン・テンプレートなどに影響する`PullRequest`に付与されます。
